@@ -1,0 +1,7 @@
+{
+  "cleanmenu": false,
+  "devel": true,
+  "maxconcurrentdownloads": 4,
+  "mflags": "--nocheck",
+  "removemake": "yes"
+}
