@@ -160,7 +160,7 @@ return {
       lsp_enable("ruff")
       lsp_enable("svelte")
       lsp_enable("tailwindcss")
-      lsp_enable("ts_ls")
+      lsp_enable("ts_ls", { init_options = { maxTsServerMemory = 12288 } })
 
       lsp_enable("clangd", nil, function(_, bufnr)
         vim.keymap.set(
