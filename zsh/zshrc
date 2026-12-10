@@ -1,6 +1,5 @@
 ### VARIABLES
 if [[ $OSTYPE == darwin* ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
   export XDG_CONFIG_HOME="$HOME/.config"
   export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock" # Bitwarden desktop SSH agent
   export NVM_HOMEBREW="$HOMEBREW_PREFIX/opt/nvm"

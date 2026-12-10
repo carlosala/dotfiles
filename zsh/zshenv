@@ -2,8 +2,11 @@
 setopt no_global_rcs
 
 if [[ $OSTYPE == darwin* ]]; then
-  # Replaces /etc/zprofile's path_helper (homebrew is added in zshrc)
+  # Replaces /etc/zprofile's path_helper
   export PATH="/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+  fi
   : ${LANG:=en_US.UTF-8}
   export LANG
   return 0
