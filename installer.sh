@@ -9,6 +9,7 @@ function check_req {
 case $OSTYPE in
   darwin*)
     source "${0:A:h}/install/macos.sh"
+    touch "$HOME/.hushlogin"
     ;;
   linux*)
     if [[ ! -f /etc/arch-release ]]; then
