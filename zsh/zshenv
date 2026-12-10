@@ -1,4 +1,13 @@
+# Skip the global rcs (/etc/zprofile, /etc/zshrc, ...) and set up what we need ourselves
 setopt no_global_rcs
+
+if [[ $OSTYPE == darwin* ]]; then
+  # Replaces /etc/zprofile's path_helper (homebrew is added in zshrc)
+  export PATH="/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+  : ${LANG:=en_US.UTF-8}
+  export LANG
+  return 0
+fi
 
 ### ARCHLINUX PROFILE
 append_path () {

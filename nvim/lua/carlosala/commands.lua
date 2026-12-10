@@ -1,3 +1,7 @@
+if vim.fn.has("mac") == 1 then
+  return -- LaTeX is not used on macOS
+end
+
 local function _word_count()
   if vim.bo.filetype ~= "tex" then
     vim.notify("This command is only available for Tex files")

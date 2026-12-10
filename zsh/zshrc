@@ -1,17 +1,30 @@
 ### VARIABLES
-export CARGO_BUILD_JOBS="$(nproc --ignore=4)"
+if [[ $OSTYPE == darwin* ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  export XDG_CONFIG_HOME="$HOME/.config"
+  export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock" # Bitwarden desktop SSH agent
+  export NVM_HOMEBREW="$HOMEBREW_PREFIX/opt/nvm"
+  export PATH="$PATH:$HOMEBREW_PREFIX/opt/rustup/bin"
+else
+  export CARGO_BUILD_JOBS="$(nproc --ignore=4)"
+  export PATH="$PATH:$HOME/.cargo/bin"
+  export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+fi
 export DOTFILES_PATH="$HOME/Documents/dev/dotfiles"
 export EDITOR="nvim"
 export GPG_TTY=$TTY
 export MANPAGER="nvim +Man!"
 export OPENCV_LOG_LEVEL="ERROR"
-export PATH="$PATH:$HOME/.cargo/bin"
 export PATH="$PATH:$HOME/.local/bin"
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
 export XZ_DEFAULTS="-T0"
 export ZSHZ_CASE="ignore"
 
 ### OPTIONS
+if [[ $OSTYPE == darwin* ]]; then
+  # Kept from the global /etc/zshrc, which is skipped (see zshenv)
+  setopt combining_chars
+  disable log
+fi
 setopt hist_find_no_dups
 setopt hist_reduce_blanks
 

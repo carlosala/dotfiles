@@ -56,4 +56,7 @@
   email = carlosalag@protonmail.com
   signingKey = DA6FB450C1A4FE9A
 
+[includeIf "gitdir:~/Documents/dev/elastic/"]
+  path = elastic.inc
+
 # vim: ft=gitconfig

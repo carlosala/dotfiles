@@ -5,7 +5,7 @@ return {
     cmd = { "Format", "FormatWrite", "FormatLock", "FormatWriteLock" },
     event = "VeryLazy",
     config = function()
-      require("formatter").setup({
+      local opts = {
         log_level = vim.log.levels.INFO,
         filetype = {
           astro = { require("formatter.filetypes.javascript").prettier },
@@ -58,7 +58,13 @@ return {
             end,
           },
         },
-      })
+      }
+      if vim.fn.has("mac") == 1 then
+        -- LaTeX tooling is not used on macOS
+        opts.filetype.bib = nil
+        opts.filetype.tex = nil
+      end
+      require("formatter").setup(opts)
     end,
   },
   {

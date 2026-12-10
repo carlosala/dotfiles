@@ -19,7 +19,7 @@ return {
   },
   {
     "iamcco/markdown-preview.nvim",
-    build = "cd app && yarn install",
+    build = "cd app && npm install",
     ft = "markdown",
   },
   {
@@ -40,6 +40,7 @@ return {
   },
   {
     "lervag/vimtex",
+    enabled = vim.fn.has("mac") == 0,
     init = function()
       vim.g.vimtex_view_method = "zathura"
       vim.g.vimtex_quickfix_mode = 0

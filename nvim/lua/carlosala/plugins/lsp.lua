@@ -12,29 +12,32 @@ return {
     },
     config = function()
       require("mason").setup()
+      local ensure_installed = {
+        -- lsp
+        "astro-language-server",
+        "eslint-lsp",
+        "json-lsp",
+        "lua-language-server",
+        "pyright",
+        "ruff",
+        "svelte-language-server",
+        "tailwindcss-language-server",
+        "typescript-language-server",
+        "yaml-language-server",
+
+        -- formatters
+        "prettier",
+        "stylua",
+        "taplo",
+
+        -- linters
+      }
+      if vim.fn.has("mac") == 0 then
+        table.insert(ensure_installed, "texlab") -- LaTeX is not used on macOS
+      end
       require("mason-tool-installer").setup({
         run_on_start = false,
-        ensure_installed = {
-          -- lsp
-          "astro-language-server",
-          "eslint-lsp",
-          "json-lsp",
-          "lua-language-server",
-          "pyright",
-          "ruff",
-          "svelte-language-server",
-          "tailwindcss-language-server",
-          "texlab",
-          "typescript-language-server",
-          "yaml-language-server",
-
-          -- formatters
-          "prettier",
-          "stylua",
-          "taplo",
-
-          -- linters
-        },
+        ensure_installed = ensure_installed,
       })
       require("mason-tool-installer").check_install(false) -- false stands for not updating, only installing
 
@@ -180,18 +183,20 @@ return {
           conf.settings.python.pythonPath = get_python_path(conf.root_dir)
         end,
       })
-      lsp_enable("texlab", {
-        settings = { texlab = { chktex = { onOpenAndSave = true } } },
-      }, function(client, bufnr)
-        ---@diagnostic disable-next-line: assign-type-mismatch
-        client.server_capabilities.completionProvider = false -- we use `vimtex` completion!
-        vim.keymap.set(
-          "n",
-          "<LocalLeader>lw",
-          "<Cmd>w<CR><Cmd>TexWordCount<CR>",
-          { noremap = true, silent = true, buffer = bufnr }
-        )
-      end)
+      if vim.fn.has("mac") == 0 then
+        lsp_enable("texlab", {
+          settings = { texlab = { chktex = { onOpenAndSave = true } } },
+        }, function(client, bufnr)
+          ---@diagnostic disable-next-line: assign-type-mismatch
+          client.server_capabilities.completionProvider = false -- we use `vimtex` completion!
+          vim.keymap.set(
+            "n",
+            "<LocalLeader>lw",
+            "<Cmd>w<CR><Cmd>TexWordCount<CR>",
+            { noremap = true, silent = true, buffer = bufnr }
+          )
+        end)
+      end
       lsp_enable("yamlls", {
         settings = {
           yaml = {

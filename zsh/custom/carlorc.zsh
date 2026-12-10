@@ -19,7 +19,7 @@ function _carlorc_hook {
   fi
 
   local _entry=$(command jq -r ".\"$_pwd\"" "$_file")
-  local _sum=$(command sha1sum "$_script" | awk '{ print $1 }')
+  local _sum=$(command shasum -a 1 "$_script" | awk '{ print $1 }')
 
   if [[ $_sum != $_entry ]]; then
     if ! builtin read -q "?Do you want to execute .carlorc and whitelist its content? [y/N] "; then

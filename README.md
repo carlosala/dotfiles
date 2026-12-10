@@ -25,14 +25,18 @@ cd dotfiles
 git submodule update --init
 ```
 
-2. The `installer.sh` is useful to install needed packages for Arch Linux. To run it:
+2. The `installer.sh` installs the needed packages and detects your OS. To run it:
 
 ```sh
 ./installer.sh
 ```
 
-In the most likely case you don't use Arch Linux, install the packages declared in the installer in your system to make
-everything work seamlessly.
+- **Arch Linux**: packages are installed with `yay` (see `install/arch.sh`).
+- **macOS**: packages are installed with [Homebrew](https://brew.sh) (see `Brewfile` and `install/macos.sh`). Node is
+  installed through `nvm`, and Rust through `rustup`. LaTeX and PDF tooling are not installed. To sign commits, import
+  your GPG key afterwards (`gpg --import`).
+
+In any other system, install the packages declared in those files to make everything work seamlessly.
 
 3. Copy the config you want to your config directory. These are the standard paths:
    - nvim: `~/.config/nvim`

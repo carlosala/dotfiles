@@ -28,8 +28,10 @@ vim.opt.undodir = vim.fn.stdpath("data") .. "/undo"
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.g.python3_host_prog = "/usr/bin/python3"
-vim.g.tex_flavor = "latex"
+vim.g.python3_host_prog = vim.fn.exepath("python3")
+if vim.fn.has("mac") == 0 then
+  vim.g.tex_flavor = "latex"
+end
 
 -- disable unused providers and file tree
 vim.g.loaded_netrw = 1
