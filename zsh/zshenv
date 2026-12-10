@@ -2,8 +2,10 @@
 setopt no_global_rcs
 
 if [[ $OSTYPE == darwin* ]]; then
-  # Replaces /etc/zprofile's path_helper
-  export PATH="/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+  # Keep the inherited PATH and add any missing macOS defaults.
+  typeset -U path
+  path+=(/usr/local/bin /System/Cryptexes/App/usr/bin /usr/bin /bin /usr/sbin /sbin)
+  export PATH
   if [[ -x /opt/homebrew/bin/brew ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv zsh)"
   fi
