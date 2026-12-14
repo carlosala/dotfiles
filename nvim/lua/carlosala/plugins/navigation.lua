@@ -66,16 +66,4 @@ return {
     dependencies = { "nvim-lua/plenary.nvim" },
     config = true,
   },
-  {
-    "knubie/vim-kitty-navigator",
-    event = "VeryLazy",
-    init = function()
-      vim.g.kitty_navigator_no_mappings = 1
-      vim.g.kitty_navigator_enable_stack_layout = 1
-      vim.keymap.set({ "n", "i", "v", "c" }, "<C-h>", "<Cmd>KittyNavigateLeft<CR>", { silent = true })
-      vim.keymap.set({ "n", "i", "v", "c" }, "<C-j>", "<Cmd>KittyNavigateDown<CR>", { silent = true })
-      vim.keymap.set({ "n", "i", "v", "c" }, "<C-k>", "<Cmd>KittyNavigateUp<CR>", { silent = true })
-      vim.keymap.set({ "n", "i", "v", "c" }, "<C-l>", "<Cmd>KittyNavigateRight<CR>", { silent = true })
-    end,
-  },
 }
