@@ -9,7 +9,7 @@ fi
 brew bundle --file="${0:A:h:h}/Brewfile"
 
 # default node (brew), used wherever nvm is not loaded
-npm install -g neovim
+npm install -g neovim typescript
 
 # node, through nvm
 export NVM_DIR="$HOME/.nvm"

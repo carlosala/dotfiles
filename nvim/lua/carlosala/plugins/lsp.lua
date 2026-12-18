@@ -22,7 +22,6 @@ return {
         "ruff",
         "svelte-language-server",
         "tailwindcss-language-server",
-        "vtsls",
         "yaml-language-server",
 
         -- formatters
@@ -196,33 +195,11 @@ return {
           )
         end)
       end
-      -- mimics LazyVim's vtsls extra
-      local ts_settings = {
-        tsserver = { maxTsServerMemory = 12288 },
-        preferences = { useAliasesForRenames = false },
-        suggest = { completeFunctionCalls = true },
-        updateImportsOnFileMove = { enabled = "always" },
-        inlayHints = {
-          enumMemberValues = { enabled = true },
-          functionLikeReturnTypes = { enabled = true },
-          parameterNames = { enabled = "literals" },
-          parameterTypes = { enabled = true },
-          propertyDeclarationTypes = { enabled = true },
-          variableTypes = { enabled = false },
-        },
-      }
-      lsp_enable("vtsls", {
+      lsp_enable("tsc", {
         settings = {
-          complete_function_calls = true,
-          vtsls = {
-            autoUseWorkspaceTsdk = true,
-            experimental = {
-              maxInlayHintLength = 30,
-              completion = { enableServerSideFuzzyMatch = true },
-            },
+          ["js/ts"] = {
+            preferences = { useAliasesForRenames = false },
           },
-          typescript = ts_settings,
-          javascript = ts_settings,
         },
       }, function(_, bufnr)
         vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })

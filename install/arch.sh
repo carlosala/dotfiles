@@ -86,4 +86,4 @@ $pacman -S --noconfirm --needed "${nvim_req[@]}"
 
 # optional dependencies, with asdeps
 $pacman -S --noconfirm --needed --asdeps "${opt_req[@]}"
-yarn global add neovim
+yarn global add neovim typescript
