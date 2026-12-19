@@ -26,9 +26,9 @@ typeset -a shell_req=(
   lazydocker-bin
   lazygit
   nawk
-  otf-cascadia-code
   python-pip
   ripgrep
+  ttf-cascadia-code
   ttf-nerd-fonts-symbols
   xclip
   zathura
