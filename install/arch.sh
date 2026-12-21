@@ -39,7 +39,6 @@ typeset -a nvim_req=(
   bat
   bibclean
   fd
-  fswatch
   lua51
   luarocks
   neovim

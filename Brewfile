@@ -12,6 +12,7 @@ brew "jq"
 brew "lazydocker"
 brew "lazygit"
 brew "ripgrep"
+brew "wget"
 
 # toolchains (node@26 is the default node, used wherever nvm is not loaded)
 brew "go"
@@ -21,7 +22,6 @@ brew "python"
 brew "rustup"
 
 # neovim
-brew "fswatch"
 brew "luarocks"
 brew "neovim"
 brew "tree-sitter"
