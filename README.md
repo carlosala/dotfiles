@@ -5,7 +5,7 @@
 - git
 - zsh installed and set up
   1. Install zsh (e.g. `apt install zsh`)
-  2. Use zsh as default shell (`chsh -s $(where zsh)`)
+  2. If setting up your shell manually, use zsh as your default shell (`chsh -s "$(command -v zsh)"`)
   3. Install [ohmyzsh](https://ohmyz.sh)
 - python3 & pip3
 - [neovim](https://neovim.io) (`>0.10`)
@@ -32,8 +32,10 @@ git submodule update --init
 ```
 
 - **Arch Linux**: packages are installed with `yay` (see `install/arch.sh`).
-- **macOS**: packages are installed with [Homebrew](https://brew.sh) (see `Brewfile` and `install/macos.sh`). Node is
-  installed through `nvm`, and Rust through `rustup`. LaTeX and PDF tooling are not installed. To sign commits, import
+- **macOS**: packages are installed with [Homebrew](https://brew.sh) (see `Brewfile` and `install/macos.sh`). The installer
+  registers Homebrew's Zsh in `/etc/shells` and sets it as your login shell. You may be prompted for your password.
+  Open a new terminal window to use it. Node is installed through `nvm`, and Rust through `rustup`.
+  LaTeX and PDF tooling are not installed. To sign commits, import
   your GPG key afterwards (`gpg --import`).
 
 In any other system, install the packages declared in those files to make everything work seamlessly.

@@ -8,6 +8,22 @@ fi
 
 brew bundle --file="${0:A:h:h}/Brewfile"
 
+# Use Homebrew's Zsh as the account's login shell.
+brew_zsh="$(brew --prefix)/bin/zsh"
+if [[ ! -x "$brew_zsh" ]]; then
+  echo "Homebrew Zsh was not found at $brew_zsh" >&2
+  exit 1
+fi
+
+if ! grep -Fxq "$brew_zsh" /etc/shells; then
+  printf '%s\n' "$brew_zsh" | sudo tee -a /etc/shells >/dev/null || exit 1
+fi
+
+if ! dscacheutil -q user -a name "$(id -un)" | grep -Fxq "shell: $brew_zsh"; then
+  echo "Changing login shell to $brew_zsh"
+  chsh -s "$brew_zsh" || exit 1
+fi
+
 # default node (brew), used wherever nvm is not loaded
 npm install -g neovim typescript
 

@@ -13,6 +13,7 @@ brew "lazydocker"
 brew "lazygit"
 brew "ripgrep"
 brew "wget"
+brew "zsh"
 
 # toolchains (node@26 is the default node, used wherever nvm is not loaded)
 brew "go"
