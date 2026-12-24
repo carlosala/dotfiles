@@ -68,11 +68,6 @@ return {
           opts = { skip = true },
         },
         {
-          -- formatter
-          filter = { event = "notify", find = "No change necessary with" },
-          opts = { skip = true },
-        },
-        {
           -- after saving
           filter = { event = "msg_show", find = "written" },
           opts = { skip = true },

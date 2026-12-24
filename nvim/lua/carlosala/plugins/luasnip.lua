@@ -13,13 +13,13 @@ return {
       ls.filetype_extend("javascriptreact", { "javascript" })
       ls.filetype_extend("typescriptreact", { "javascript" })
 
-      map({ "i", "v" }, "<M-l>", function()
+      map({ "i", "s" }, "<M-l>", function()
         if ls.expand_or_jumpable() then
           ls.expand_or_jump()
         end
       end, { silent = true })
 
-      map({ "i", "v" }, "<M-h>", function()
+      map({ "i", "s" }, "<M-h>", function()
         if ls.jumpable(-1) then
           ls.jump(-1)
         end
@@ -27,7 +27,7 @@ return {
 
       ls.setup({
         enable_autosnippets = true,
-        history = true,
+        link_children = true,
         update_events = "TextChanged,TextChangedI",
         parser_nested_assembler = function(_, snippetNode)
           local select = function(snip, no_move, dry_run)

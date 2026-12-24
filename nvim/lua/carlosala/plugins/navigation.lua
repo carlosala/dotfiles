@@ -41,22 +41,8 @@ return {
         view = { width = 40 },
         on_attach = function(bufnr)
           require("nvim-tree.api").map.on_attach.default(bufnr)
-          vim.keymap.del("n", "<C-k>", { buffer = bufnr })
+          vim.keymap.del("n", "<C-k>", { buf = bufnr })
         end,
-      })
-
-      vim.api.nvim_create_autocmd({ "VimEnter" }, {
-        callback = function(data)
-          -- check if it's a directory
-          if vim.fn.isdirectory(data.file) ~= 1 then
-            return
-          end
-          vim.cmd.enew() -- create a new, empty buffer
-          vim.cmd.bw(data.buf) -- wipe the directory buffer
-          vim.cmd.cd(data.file) -- cd to the directory
-          require("nvim-tree.api").tree.open({ current_window = true }) -- open the tree in the current buffer
-        end,
-        group = vim.api.nvim_create_augroup("carlosala-nvimtree", { clear = true }),
       })
     end,
   },

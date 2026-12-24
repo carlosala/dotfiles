@@ -25,7 +25,7 @@ if ! dscacheutil -q user -a name "$(id -un)" | grep -Fxq "shell: $brew_zsh"; the
 fi
 
 # default node (brew), used wherever nvm is not loaded
-npm install -g neovim typescript
+npm install -g typescript
 
 # node, through nvm
 export NVM_DIR="$HOME/.nvm"
@@ -37,8 +37,3 @@ nvm alias default 'lts/*'
 # rust
 "$(brew --prefix rustup)/bin/rustup" default stable
 "$(brew --prefix rustup)/bin/rustup" component add rust-analyzer
-
-# python provider for neovim
-if ! python3 -c "import pynvim" >/dev/null 2>&1; then
-  pip3 install --user --break-system-packages pynvim
-fi

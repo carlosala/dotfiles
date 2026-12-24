@@ -11,17 +11,10 @@ return {
     "folke/lazydev.nvim",
     ft = "lua",
     opts = {
-      library = {
-        "lazy.nvim",
-        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-      },
+      library = { "lazy.nvim" },
     },
   },
-  {
-    "iamcco/markdown-preview.nvim",
-    build = "cd app && npx --yes yarn install",
-    ft = "markdown",
-  },
+  { "brianhuster/live-preview.nvim", cmd = "LivePreview" },
   {
     "joosepalviste/nvim-ts-context-commentstring",
     event = "VeryLazy",
@@ -40,7 +33,7 @@ return {
   },
   {
     "lervag/vimtex",
-    enabled = vim.fn.has("mac") == 0,
+    enabled = vim.g.carlosala_latex,
     init = function()
       vim.g.vimtex_view_method = "zathura"
       vim.g.vimtex_quickfix_mode = 0

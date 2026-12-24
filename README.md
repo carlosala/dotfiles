@@ -8,7 +8,7 @@
   2. If setting up your shell manually, use zsh as your default shell (`chsh -s "$(command -v zsh)"`)
   3. Install [ohmyzsh](https://ohmyz.sh)
 - python3 & pip3
-- [neovim](https://neovim.io) (`>0.10`)
+- [neovim](https://neovim.io) (`>=0.12`)
 - npm / yarn
 - cargo
   - To install it, use [rustup](https://rustup.rs)

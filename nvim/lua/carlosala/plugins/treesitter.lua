@@ -32,21 +32,28 @@ return {
 
       vim.api.nvim_create_autocmd("FileType", {
         group = vim.api.nvim_create_augroup("UserTreesitter", {}),
-        callback = function()
-          local ft = vim.treesitter.language.get_lang(vim.bo.filetype) or vim.bo.filetype
-          if not all_langs[ft] or ignored_langs[ft] then
+        callback = function(args)
+          local buf = args.buf
+          local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype) or vim.bo[buf].filetype
+          if not all_langs[lang] or ignored_langs[lang] then
             return
           end
-          require("nvim-treesitter").install(ft):await(function()
-            if pcall(vim.treesitter.start) then
-              vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          -- async on first install: the buffer may no longer be current when this runs
+          require("nvim-treesitter").install(lang):await(function()
+            if not vim.api.nvim_buf_is_valid(buf) or not pcall(vim.treesitter.start, buf, lang) then
+              return
+            end
+            -- without an indents query, keep Vim's own indent script
+            if vim.treesitter.query.get(lang, "indents") then
+              vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            end
+            for _, win in ipairs(vim.fn.win_findbuf(buf)) do
               -- this means we are in `vim-fugitive` situation
-              if vim.wo[0][0].foldmethod == "diff" then
-                return
+              if vim.wo[win][0].foldmethod ~= "diff" then
+                vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+                vim.wo[win][0].foldmethod = "expr"
+                vim.wo[win][0].foldenable = false
               end
-              vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-              vim.wo[0][0].foldmethod = "expr"
-              vim.wo[0][0].foldenable = false
             end
           end)
         end,

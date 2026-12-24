@@ -39,10 +39,7 @@ typeset -a nvim_req=(
   bat
   bibclean
   fd
-  lua51
-  luarocks
   neovim
-  python-pynvim
   ripgrep
   texlive
   tree-sitter
@@ -85,4 +82,8 @@ $pacman -S --noconfirm --needed "${nvim_req[@]}"
 
 # optional dependencies, with asdeps
 $pacman -S --noconfirm --needed --asdeps "${opt_req[@]}"
-yarn global add neovim typescript
+yarn global add typescript
+
+# rust
+rustup default stable
+rustup component add rust-analyzer

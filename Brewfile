@@ -23,7 +23,6 @@ brew "python"
 brew "rustup"
 
 # neovim
-brew "luarocks"
 brew "neovim"
 brew "tree-sitter"
 brew "tree-sitter-cli"

@@ -1,5 +1,3 @@
-local is_mac = vim.fn.has("mac") == 1
-
 ---@type LazySpec
 return {
   {
@@ -13,7 +11,7 @@ return {
       { "petertriho/cmp-git", dependencies = "nvim-lua/plenary.nvim" },
       "saadparwaiz1/cmp_luasnip",
       "hrsh7th/cmp-nvim-lsp",
-      { "micangl/cmp-vimtex", enabled = not is_mac },
+      { "micangl/cmp-vimtex", enabled = vim.g.carlosala_latex },
       "windwp/nvim-autopairs",
     },
     config = function()
@@ -41,7 +39,7 @@ return {
         sources = cmp.config.sources({
           { name = "lazydev", group_index = 0 },
           { name = "nvim_lsp" },
-          { name = "vimtex", enabled = not is_mac },
+          { name = "vimtex" },
           { name = "luasnip" },
           { name = "git" },
           { name = "async_path" },

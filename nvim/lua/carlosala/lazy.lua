@@ -14,4 +14,5 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup("carlosala.plugins", {
   change_detection = { notify = false },
   install = { colorscheme = { "gruvbox-material" } },
+  rocks = { enabled = false },
 })
