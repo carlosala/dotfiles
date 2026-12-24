@@ -14,11 +14,18 @@ end
 
 set_is_vim(true)
 local group = vim.api.nvim_create_augroup("carlosala-kitty", { clear = true })
-vim.api.nvim_create_autocmd("VimResume", { group = group, callback = function() set_is_vim(true) end })
+vim.api.nvim_create_autocmd("VimResume", {
+  group = group,
+  callback = function()
+    set_is_vim(true)
+  end,
+})
 vim.api.nvim_create_autocmd({ "VimLeavePre", "VimSuspend" }, {
   group = group,
   -- wait, otherwise nvim may exit/suspend before kitty gets the update
-  callback = function() set_is_vim(false):wait(1000) end,
+  callback = function()
+    set_is_vim(false):wait(1000)
+  end,
 })
 
 local neighbor = { h = "left", j = "bottom", k = "top", l = "right" }
