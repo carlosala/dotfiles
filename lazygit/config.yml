@@ -12,9 +12,11 @@ gui:
       - yellow
 git:
   autoFetch: false
-  branchLogCmd: git log --color=always --graph --format='%C(auto)%h%d %s %C(dim)<%an> %C(green)%cr' {{branchName}}
-  allBranchesLogCmds:
-    - git log --color=always --all --graph --format='%C(auto)%h%d %s %C(dim)<%an> %C(green)%cr'
+  branchLogs:
+    - customLogCommand:
+        git log --color=always --graph --format='%C(auto)%h%d %s %C(dim)<%an> %C(green)%cr' {{branchName}}
+  allBranchesLogs:
+    - customLogCommand: git log --color=always --all --graph --format='%C(auto)%h%d %s %C(dim)<%an> %C(green)%cr'
   overrideGpg: true
   diffRenderers:
     - colorArg: always
