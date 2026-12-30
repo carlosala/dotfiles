@@ -132,6 +132,7 @@ return {
         settings = {
           ["js/ts"] = {
             preferences = { useAliasesForRenames = false },
+            inlayHints = { variableTypes = { enabled = false } },
           },
         },
       })
