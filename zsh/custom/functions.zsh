@@ -32,3 +32,33 @@ function openNvim {
     nvim .
   fi
 }
+
+typeset -ga _torrentrackers_lists=(
+  'best:Recommended trackers (default)'
+  'all:All public trackers'
+  'best_ip:Recommended trackers by IP address'
+  'all_https:HTTPS-only trackers'
+)
+
+function torrentrackers {
+  local list=${1-best} trackers
+  local url=https://raw.githubusercontent.com/ngosang/trackerslist/master
+  local -a lists=(${_torrentrackers_lists%%:*})
+  if (( $# > 1 || ! ${lists[(Ie)$list]} )); then
+    print -u2 "Usage: torrentrackers [${(j:|:)lists}]"
+    return 2
+  fi
+
+  trackers=$(curl -fsSL --max-time 10 "$url/trackers_${list}.txt") || return 1
+  if [[ -z $trackers ]]; then
+    print -u2 "Empty tracker list: $list"
+    return 1
+  fi
+  print -r -- "$trackers" | clipcopy
+}
+
+function _torrentrackers {
+  (( CURRENT == 2 )) || return 1
+  _describe 'tracker list' _torrentrackers_lists
+}
+compdef _torrentrackers torrentrackers
